@@ -1,6 +1,6 @@
 ﻿namespace qlquantrasua2
 {
-    partial class Form1
+    partial class Fdieukhien
     {
         /// <summary>
         /// Required designer variable.
