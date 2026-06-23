@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MySql.Data.MySqlClient;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +13,80 @@ namespace qlquantrasua2
 {
     public partial class frmDangNhap : Form
     {
+        ketnoiDB dbConnection = new ketnoiDB();
         public frmDangNhap()
         {
             InitializeComponent();
+        }
+
+        private void btnDangNhap_Click(object sender, EventArgs e)
+        {
+            string tdnhap = txtTenDangNhap.Text.Trim();
+            string mkhau = txtMatKhau.Text.Trim();
+            if (string.IsNullOrEmpty(tdnhap) || string.IsNullOrEmpty(mkhau))
+            {
+                MessageBox.Show("Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            using (MySqlConnection conn = dbConnection.getConnect())
+            {
+                try
+                {
+                    conn.Open();
+                    // Truy vấn tài khoản và lấy luôn tên nhân viên
+                    string sql = @"SELECT tk.mataikhoan, tk.matkhau, tk.vaitro, nv.tennhanvien 
+                                   FROM taikhoan tk 
+                                   JOIN nhanvien nv ON tk.manhanvien = nv.manhanvien 
+                                   WHERE tk.tendangnhap = @user AND tk.trangthai = 1";
+
+                    MySqlCommand cmd = new MySqlCommand(sql, conn);
+                    cmd.Parameters.AddWithValue("@user", tdnhap);
+
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            string hashDB = reader["matkhau"].ToString();
+
+                            // Kiểm tra mật khẩu bằng BCrypt
+                            bool kqua = BCrypt.Net.BCrypt.Verify(mkhau, hashDB);
+
+                            if (kqua)
+                            {
+                                // Lưu session
+                                UserSession.mataikhoan = Convert.ToInt32(reader["mataikhoan"]);
+                                UserSession.tennhanvien = reader["tennhanvien"].ToString();
+                                UserSession.vaitro = reader["vaitro"].ToString();
+
+                                MessageBox.Show("Đăng nhập thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                                // Mở form main (giả định bạn có frmMain)
+                                //frmMain frm = new frmMain();
+                                //this.Hide();
+                                //frm.ShowDialog();
+                                //this.Close();
+                            }
+                            else
+                            {
+                                MessageBox.Show("Tên đăng nhập hoặc mật khẩu không đúng!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            }
+                        }
+                        else
+                        {
+                            MessageBox.Show("Tên đăng nhập hoặc mật khẩu không đúng!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi kết nối CSDL: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void btnThoat_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
         }
     }
 }

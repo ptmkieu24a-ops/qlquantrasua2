@@ -16,5 +16,14 @@ namespace qlquantrasua2
         {
             InitializeComponent();
         }
+
+        private void btn_moForm_Click(object sender, EventArgs e)
+        {
+            // Mở form đăng nhập đầu tiên
+            frmDangNhap frm = new frmDangNhap();
+            this.Hide();
+            frm.ShowDialog();
+            this.Show();
+        }
     }
 }
