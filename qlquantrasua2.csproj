@@ -75,11 +75,15 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BoCoGianGiaoDien.cs" />
     <Compile Include="Fdieukhien.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Fdieukhien.Designer.cs">
       <DependentUpon>Fdieukhien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormCoSo.cs">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmDangNhap.cs">
       <SubType>Form</SubType>

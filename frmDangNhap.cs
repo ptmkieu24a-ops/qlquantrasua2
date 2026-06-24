@@ -11,12 +11,14 @@ using System.Windows.Forms;
 
 namespace qlquantrasua2
 {
-    public partial class frmDangNhap : Form
+    public partial class frmDangNhap : FormCoSo
     {
         ketnoiDB dbConnection = new ketnoiDB();
         public frmDangNhap()
         {
             InitializeComponent();
+            this.AutoScaleMode = AutoScaleMode.Dpi; // tự động căn chỉnh vị trí các phần tử
+            this.StartPosition = FormStartPosition.CenterScreen; // căn giữa form khi mở
         }
 
         private void btnDangNhap_Click(object sender, EventArgs e)

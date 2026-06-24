@@ -39,18 +39,18 @@
             // 
             // lblTieuDe
             // 
-            this.lblTieuDe.AutoSize = true;
             this.lblTieuDe.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTieuDe.Location = new System.Drawing.Point(187, 47);
+            this.lblTieuDe.Location = new System.Drawing.Point(184, 47);
             this.lblTieuDe.Name = "lblTieuDe";
             this.lblTieuDe.Size = new System.Drawing.Size(339, 32);
             this.lblTieuDe.TabIndex = 0;
             this.lblTieuDe.Text = "ĐĂNG NHẬP HỆ THỐNG";
+            this.lblTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lblTenDangNhap
             // 
             this.lblTenDangNhap.AutoSize = true;
-            this.lblTenDangNhap.Location = new System.Drawing.Point(78, 131);
+            this.lblTenDangNhap.Location = new System.Drawing.Point(77, 131);
             this.lblTenDangNhap.Name = "lblTenDangNhap";
             this.lblTenDangNhap.Size = new System.Drawing.Size(151, 26);
             this.lblTenDangNhap.TabIndex = 1;
@@ -59,7 +59,7 @@
             // lblMatKhau
             // 
             this.lblMatKhau.AutoSize = true;
-            this.lblMatKhau.Location = new System.Drawing.Point(78, 176);
+            this.lblMatKhau.Location = new System.Drawing.Point(77, 176);
             this.lblMatKhau.Name = "lblMatKhau";
             this.lblMatKhau.Size = new System.Drawing.Size(99, 26);
             this.lblMatKhau.TabIndex = 2;
@@ -67,22 +67,23 @@
             // 
             // txtTenDangNhap
             // 
-            this.txtTenDangNhap.Location = new System.Drawing.Point(283, 123);
+            this.txtTenDangNhap.Location = new System.Drawing.Point(282, 123);
             this.txtTenDangNhap.Name = "txtTenDangNhap";
             this.txtTenDangNhap.Size = new System.Drawing.Size(347, 34);
             this.txtTenDangNhap.TabIndex = 3;
             // 
             // txtMatKhau
             // 
-            this.txtMatKhau.Location = new System.Drawing.Point(283, 168);
+            this.txtMatKhau.Location = new System.Drawing.Point(282, 168);
             this.txtMatKhau.Name = "txtMatKhau";
+            this.txtMatKhau.PasswordChar = '*';
             this.txtMatKhau.Size = new System.Drawing.Size(347, 34);
             this.txtMatKhau.TabIndex = 4;
             // 
             // btnDangNhap
             // 
             this.btnDangNhap.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDangNhap.Location = new System.Drawing.Point(283, 221);
+            this.btnDangNhap.Location = new System.Drawing.Point(282, 221);
             this.btnDangNhap.Name = "btnDangNhap";
             this.btnDangNhap.Size = new System.Drawing.Size(140, 39);
             this.btnDangNhap.TabIndex = 5;
@@ -93,7 +94,7 @@
             // btnThoat
             // 
             this.btnThoat.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnThoat.Location = new System.Drawing.Point(490, 221);
+            this.btnThoat.Location = new System.Drawing.Point(489, 221);
             this.btnThoat.Name = "btnThoat";
             this.btnThoat.Size = new System.Drawing.Size(140, 39);
             this.btnThoat.TabIndex = 6;
