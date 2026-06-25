@@ -63,10 +63,10 @@ namespace qlquantrasua2
                                 MessageBox.Show("Đăng nhập thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                                 // Mở form main (giả định bạn có frmMain)
-                                //frmMain frm = new frmMain();
-                                //this.Hide();
-                                //frm.ShowDialog();
-                                //this.Close();
+                                frmMain frm = new frmMain();
+                                this.Hide();
+                                frm.ShowDialog();
+                                this.Close();
                             }
                             else
                             {

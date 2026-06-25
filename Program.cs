@@ -16,7 +16,7 @@ namespace qlquantrasua2
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Fdieukhien());
+            Application.Run(new frmDangNhap());
         }
     }
 }
