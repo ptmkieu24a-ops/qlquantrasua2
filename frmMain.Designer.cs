@@ -1,4 +1,4 @@
-﻿namespace qlquantrasua2
+namespace qlquantrasua2
 {
     partial class frmMain
     {
@@ -43,6 +43,7 @@
             this.lbl_StatusTenNV = new System.Windows.Forms.ToolStripLabel();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.lbl_StatusVaiTro = new System.Windows.Forms.ToolStripLabel();
+            this.pnlNoiDung = new System.Windows.Forms.Panel();
             this.menuMain.SuspendLayout();
             this.toolStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -162,15 +163,21 @@
             this.lbl_StatusVaiTro.Size = new System.Drawing.Size(111, 22);
             this.lbl_StatusVaiTro.Text = "toolStripLabel2";
             // 
+            // pnlNoiDung
+            // 
+            this.pnlNoiDung.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlNoiDung.Name = "pnlNoiDung";
+            this.pnlNoiDung.TabIndex = 2;
+            // 
             // frmMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(934, 330);
+            this.Controls.Add(this.pnlNoiDung);
             this.Controls.Add(this.toolStrip1);
             this.Controls.Add(this.menuMain);
             this.Font = new System.Drawing.Font("Times New Roman", 13.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(163)));
-            this.IsMdiContainer = true;
             this.MainMenuStrip = this.menuMain;
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "frmMain";
@@ -203,5 +210,6 @@
         private System.Windows.Forms.ToolStripLabel lbl_StatusVaiTro;
         private System.Windows.Forms.ToolStripMenuItem mnuThongKe;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
+        internal System.Windows.Forms.Panel pnlNoiDung;
     }
 }

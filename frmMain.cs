@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,11 +12,13 @@ namespace qlquantrasua2
 {
     public partial class frmMain : FormCoSo
     {
+        // Form con hiện đang được nhúng
+        private Form _formConHienTai = null;
+
         public frmMain()
         {
             InitializeComponent();
-            // Cấu hình MDI Container và hiển thị toàn màn hình
-            this.IsMdiContainer = true;
+            // Hiển thị toàn màn hình
             this.WindowState = FormWindowState.Maximized;
         }
 
@@ -32,23 +34,53 @@ namespace qlquantrasua2
                 mnuTaiKhoan.Visible = false;
             }
         }
-        // Phương thức dùng chung để quản lý form con MDI
+
+        /// <summary>
+        /// Mở form con và nhúng vào vùng nội dung (pnlNoiDung), 
+        /// form con lấp đầy panel, không có viền và nút điều khiển cửa sổ.
+        /// </summary>
         private void OpenChildForm(Form childForm)
         {
-            // Kiểm tra xem form con cùng loại đã được mở chưa
-            foreach (Form frm in this.MdiChildren)
+            // Nếu form cùng loại đang hiển thị thì không làm gì
+            if (_formConHienTai != null && _formConHienTai.GetType() == childForm.GetType())
             {
-                if (frm.GetType() == childForm.GetType())
-                {
-                    // Nếu đã mở thì kích hoạt lại (đưa lên trên cùng)
-                    frm.Activate();
-                    return;
-                }
+                childForm.Dispose();
+                return;
             }
 
-            // Nếu chưa mở thì thiết lập Parent và Show
-            childForm.MdiParent = this;
+            // Đóng và giải phóng form con cũ
+            if (_formConHienTai != null)
+            {
+                _formConHienTai.Hide();
+                _formConHienTai.Dispose();
+                _formConHienTai = null;
+            }
+
+            // Cấu hình form con: không viền, không nút cửa sổ, dock fill
+            childForm.FormBorderStyle = FormBorderStyle.None;
+            childForm.TopLevel = false;
+            childForm.Dock = DockStyle.Fill;
+
+            // Nhúng form con vào panel nội dung
+            pnlNoiDung.Controls.Clear();
+            pnlNoiDung.Controls.Add(childForm);
             childForm.Show();
+
+            _formConHienTai = childForm;
+        }
+
+        /// <summary>
+        /// Được gọi bởi ChildForm khi người dùng nhấn nút Đóng.
+        /// Xóa form con khỏi panel và reset trạng thái.
+        /// </summary>
+        public void DongFormCon()
+        {
+            if (_formConHienTai != null)
+            {
+                pnlNoiDung.Controls.Clear();
+                _formConHienTai.Dispose();
+                _formConHienTai = null;
+            }
         }
 
         private void mnuDanhMuc_Click(object sender, EventArgs e)

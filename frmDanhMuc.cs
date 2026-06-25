@@ -1,4 +1,4 @@
-﻿using MySql.Data.MySqlClient;
+using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -172,7 +172,7 @@ namespace qlquantrasua2
 
         private void btn_Dong_Click(object sender, EventArgs e)
         {
-            this.Close(); // Chỉ đóng form con này, không tắt app
+            
         }
     }
 }

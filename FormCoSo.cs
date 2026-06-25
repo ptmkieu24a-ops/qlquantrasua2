@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -16,7 +16,12 @@ namespace qlquantrasua2
         {
             base.OnLoad(e);
 
-            boCoGian = new BoCoGianGiaoDien(this);
+            // Chỉ áp dụng tự co giãn cho form cấp cao nhất (frmMain).
+            // ChildForm được nhúng vào Panel với Dock=Fill nên không cần.
+            if (this.TopLevel)
+            {
+                boCoGian = new BoCoGianGiaoDien(this);
+            }
         }
     }
 }
