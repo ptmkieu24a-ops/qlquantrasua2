@@ -117,7 +117,6 @@
             this.Font = new System.Drawing.Font("Times New Roman", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "frmDangNhap";
-            this.Text = "frmDangNhap";
             this.ResumeLayout(false);
             this.PerformLayout();
 
