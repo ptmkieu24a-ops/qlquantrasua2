@@ -95,23 +95,65 @@ namespace qlquantrasua2
 
             DataGridViewRow row = dgv_ChiTiet.Rows[e.RowIndex];
 
+            // --- Xử lý khi chọn món ---
             if (dgv_ChiTiet.Columns[e.ColumnIndex].Name == "ColMon" && row.Cells["ColMon"].Value != null)
             {
                 int mamon = Convert.ToInt32(row.Cells["ColMon"].Value);
+
+                // Kiểm tra trùng món ở các dòng khác
+                foreach (DataGridViewRow other in dgv_ChiTiet.Rows)
+                {
+                    if (other.IsNewRow || other.Index == e.RowIndex) continue;
+                    if (other.Cells["ColMon"].Value != null && Convert.ToInt32(other.Cells["ColMon"].Value) == mamon)
+                    {
+                        // Tăng số lượng dòng cũ
+                        int slCu = other.Cells["ColSoLuong"].Value != null ? Convert.ToInt32(other.Cells["ColSoLuong"].Value) : 0;
+                        other.Cells["ColSoLuong"].Value = slCu + 1;
+
+                        // Tính lại thành tiền dòng cũ
+                        decimal dgiaCu = 0;
+                        if (other.Cells["ColDonGia"].Tag != null)
+                        {
+                            dgiaCu = (decimal)other.Cells["ColDonGia"].Tag;
+                        }
+                        else if (other.Cells["ColDonGia"].Value != null)
+                        {
+                            decimal.TryParse(other.Cells["ColDonGia"].Value.ToString().Replace(",", ""), out dgiaCu);
+                        }
+                        other.Cells["ColThanhTien"].Value = (dgiaCu * (slCu + 1)).ToString("N0");
+
+                        // Xóa dòng trùng vừa thêm bằng BeginInvoke để tránh lỗi reentrancy (SetCurrentCellAddressCore)
+                        this.BeginInvoke(new Action(() =>
+                        {
+                            try
+                            {
+                                dgv_ChiTiet.Rows.Remove(row);
+                                TinhTongTien();
+                            }
+                            catch { }
+                        }));
+                        return;
+                    }
+                }
+
+                // Không trùng: điền đơn giá
                 DataRow[] drResult = dtMon.Select("mamon = " + mamon);
                 if (drResult.Length > 0)
                 {
                     decimal dgia = Convert.ToDecimal(drResult[0]["dongia"]);
-                    row.Cells["ColDonGia"].Value = dgia;
+                    // Lưu giá trị gốc vào Tag để tính toán sau này
+                    row.Cells["ColDonGia"].Tag = dgia;
+                    row.Cells["ColDonGia"].Value = dgia.ToString("N0");
 
                     if (row.Cells["ColSoLuong"].Value == null)
                         row.Cells["ColSoLuong"].Value = 1;
                 }
             }
 
-            if (row.Cells["ColDonGia"].Value != null && row.Cells["ColSoLuong"].Value != null)
+            // --- Tính thành tiền khi số lượng thay đổi ---
+            if (row.Cells["ColDonGia"].Tag != null && row.Cells["ColSoLuong"].Value != null)
             {
-                decimal dgia = Convert.ToDecimal(row.Cells["ColDonGia"].Value);
+                decimal dgia = (decimal)row.Cells["ColDonGia"].Tag;
                 int sl;
                 if (!int.TryParse(row.Cells["ColSoLuong"].Value.ToString(), out sl) || sl <= 0)
                 {
@@ -119,7 +161,7 @@ namespace qlquantrasua2
                     row.Cells["ColSoLuong"].Value = 1;
                     sl = 1;
                 }
-                row.Cells["ColThanhTien"].Value = dgia * sl;
+                row.Cells["ColThanhTien"].Value = (dgia * sl).ToString("N0");
             }
 
             TinhTongTien();
@@ -162,8 +204,8 @@ namespace qlquantrasua2
                     cmdHD.Parameters.AddWithValue("@ngaylap", dtp_NgayLap.Value);
                     cmdHD.Parameters.AddWithValue("@makh", makhachhang == -1 ? (object)DBNull.Value : makhachhang);
 
-                    // Lấy mã từ UserSession
-                    cmdHD.Parameters.AddWithValue("@manv", UserSession.mataikhoan);
+                    // Lưu đúng manhanvien (không phải mataikhoan)
+                    cmdHD.Parameters.AddWithValue("@manv", UserSession.manhanvien);
                     cmdHD.Parameters.AddWithValue("@tongtien", tongtienHD);
                     cmdHD.ExecuteNonQuery();
 
@@ -180,7 +222,11 @@ namespace qlquantrasua2
                             cmdCT.Parameters.AddWithValue("@mahd", mahoadon);
                             cmdCT.Parameters.AddWithValue("@mamon", row.Cells["ColMon"].Value);
                             cmdCT.Parameters.AddWithValue("@sl", row.Cells["ColSoLuong"].Value);
-                            cmdCT.Parameters.AddWithValue("@dgia", row.Cells["ColDonGia"].Value);
+                            // Đọc giá gốc từ Tag (tránh dữ liệu đã được format)
+                            decimal dgiaLuu = row.Cells["ColDonGia"].Tag != null
+                                ? (decimal)row.Cells["ColDonGia"].Tag
+                                : Convert.ToDecimal(row.Cells["ColDonGia"].Value.ToString().Replace(",", ""));
+                            cmdCT.Parameters.AddWithValue("@dgia", dgiaLuu);
                             cmdCT.ExecuteNonQuery();
                         }
                     }

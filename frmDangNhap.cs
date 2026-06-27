@@ -35,8 +35,8 @@ namespace qlquantrasua2
                 try
                 {
                     conn.Open();
-                    // Truy vấn tài khoản và lấy luôn tên nhân viên
-                    string sql = @"SELECT tk.mataikhoan, tk.matkhau, tk.vaitro, nv.tennhanvien 
+                    // Truy vấn tài khoản và lấy luôn tên + mã nhân viên
+                    string sql = @"SELECT tk.mataikhoan, tk.matkhau, tk.vaitro, tk.manhanvien, nv.tennhanvien 
                                    FROM taikhoan tk 
                                    JOIN nhanvien nv ON tk.manhanvien = nv.manhanvien 
                                    WHERE tk.tendangnhap = @user AND tk.trangthai = 1";
@@ -55,8 +55,9 @@ namespace qlquantrasua2
 
                             if (kqua)
                             {
-                                // Lưu session
+                                // Lưu session (bao gồm manhanvien để dùng khi lập hóa đơn)
                                 UserSession.mataikhoan = Convert.ToInt32(reader["mataikhoan"]);
+                                UserSession.manhanvien = Convert.ToInt32(reader["manhanvien"]);
                                 UserSession.tennhanvien = reader["tennhanvien"].ToString();
                                 UserSession.vaitro = reader["vaitro"].ToString();
 

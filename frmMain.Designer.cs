@@ -63,7 +63,7 @@ namespace qlquantrasua2
             this.mnuTaiKhoan});
             this.menuMain.Location = new System.Drawing.Point(0, 0);
             this.menuMain.Name = "menuMain";
-            this.menuMain.Size = new System.Drawing.Size(934, 28);
+            this.menuMain.Size = new System.Drawing.Size(934, 33);
             this.menuMain.TabIndex = 0;
             this.menuMain.Text = "menuStrip1";
             // 
@@ -73,66 +73,68 @@ namespace qlquantrasua2
             this.mnuDangXuat,
             this.thoátToolStripMenuItem});
             this.mnuHeThong.Name = "mnuHeThong";
-            this.mnuHeThong.Size = new System.Drawing.Size(86, 24);
+            this.mnuHeThong.Size = new System.Drawing.Size(106, 29);
             this.mnuHeThong.Text = "Hệ Thống";
             // 
             // mnuDangXuat
             // 
             this.mnuDangXuat.Name = "mnuDangXuat";
-            this.mnuDangXuat.Size = new System.Drawing.Size(148, 24);
+            this.mnuDangXuat.Size = new System.Drawing.Size(185, 30);
             this.mnuDangXuat.Text = "Đăng Xuất";
             this.mnuDangXuat.Click += new System.EventHandler(this.mnuDangXuat_Click);
             // 
             // thoátToolStripMenuItem
             // 
             this.thoátToolStripMenuItem.Name = "thoátToolStripMenuItem";
-            this.thoátToolStripMenuItem.Size = new System.Drawing.Size(148, 24);
+            this.thoátToolStripMenuItem.Size = new System.Drawing.Size(185, 30);
             this.thoátToolStripMenuItem.Text = "Thoát";
             this.thoátToolStripMenuItem.Click += new System.EventHandler(this.mnuThoat_Click);
             // 
             // mnuDanhMuc
             // 
             this.mnuDanhMuc.Name = "mnuDanhMuc";
-            this.mnuDanhMuc.Size = new System.Drawing.Size(89, 24);
+            this.mnuDanhMuc.Size = new System.Drawing.Size(111, 29);
             this.mnuDanhMuc.Text = "Danh Mục";
             this.mnuDanhMuc.Click += new System.EventHandler(this.mnuDanhMuc_Click);
             // 
             // mnuMon
             // 
             this.mnuMon.Name = "mnuMon";
-            this.mnuMon.Size = new System.Drawing.Size(51, 24);
+            this.mnuMon.Size = new System.Drawing.Size(64, 29);
             this.mnuMon.Text = "Món";
             this.mnuMon.Click += new System.EventHandler(this.mnuMon_Click);
             // 
             // mnuBanHang
             // 
             this.mnuBanHang.Name = "mnuBanHang";
-            this.mnuBanHang.Size = new System.Drawing.Size(86, 24);
+            this.mnuBanHang.Size = new System.Drawing.Size(106, 29);
             this.mnuBanHang.Text = "Bán Hàng";
             this.mnuBanHang.Click += new System.EventHandler(this.mnuBanHang_Click);
             // 
             // mnuKhachHang
             // 
             this.mnuKhachHang.Name = "mnuKhachHang";
-            this.mnuKhachHang.Size = new System.Drawing.Size(102, 24);
+            this.mnuKhachHang.Size = new System.Drawing.Size(126, 29);
             this.mnuKhachHang.Text = "Khách Hàng";
+            this.mnuKhachHang.Click += new System.EventHandler(this.mnuKhachHang_Click);
             // 
             // mnuNhanVien
             // 
             this.mnuNhanVien.Name = "mnuNhanVien";
-            this.mnuNhanVien.Size = new System.Drawing.Size(91, 24);
+            this.mnuNhanVien.Size = new System.Drawing.Size(113, 29);
             this.mnuNhanVien.Text = "Nhân Viên";
+            this.mnuNhanVien.Click += new System.EventHandler(this.mnuNhanVien_Click);
             // 
             // mnuThongKe
             // 
             this.mnuThongKe.Name = "mnuThongKe";
-            this.mnuThongKe.Size = new System.Drawing.Size(86, 24);
+            this.mnuThongKe.Size = new System.Drawing.Size(106, 29);
             this.mnuThongKe.Text = "Thống Kê";
             // 
             // mnuTaiKhoan
             // 
             this.mnuTaiKhoan.Name = "mnuTaiKhoan";
-            this.mnuTaiKhoan.Size = new System.Drawing.Size(89, 24);
+            this.mnuTaiKhoan.Size = new System.Drawing.Size(111, 29);
             this.mnuTaiKhoan.Text = "Tài Khoản";
             // 
             // toolStrip1
@@ -153,7 +155,7 @@ namespace qlquantrasua2
             // 
             this.lbl_StatusTenNV.Margin = new System.Windows.Forms.Padding(0, 1, 50, 2);
             this.lbl_StatusTenNV.Name = "lbl_StatusTenNV";
-            this.lbl_StatusTenNV.Size = new System.Drawing.Size(86, 22);
+            this.lbl_StatusTenNV.Size = new System.Drawing.Size(111, 22);
             this.lbl_StatusTenNV.Text = "toolStripLabel1";
             // 
             // toolStripSeparator1
@@ -164,20 +166,20 @@ namespace qlquantrasua2
             // lbl_StatusVaiTro
             // 
             this.lbl_StatusVaiTro.Name = "lbl_StatusVaiTro";
-            this.lbl_StatusVaiTro.Size = new System.Drawing.Size(86, 22);
+            this.lbl_StatusVaiTro.Size = new System.Drawing.Size(111, 22);
             this.lbl_StatusVaiTro.Text = "toolStripLabel2";
             // 
             // pnlNoiDung
             // 
             this.pnlNoiDung.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlNoiDung.Location = new System.Drawing.Point(0, 28);
+            this.pnlNoiDung.Location = new System.Drawing.Point(0, 33);
             this.pnlNoiDung.Name = "pnlNoiDung";
-            this.pnlNoiDung.Size = new System.Drawing.Size(934, 277);
+            this.pnlNoiDung.Size = new System.Drawing.Size(934, 272);
             this.pnlNoiDung.TabIndex = 2;
             // 
             // frmMain
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(934, 330);
             this.Controls.Add(this.pnlNoiDung);

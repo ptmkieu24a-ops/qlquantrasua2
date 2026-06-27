@@ -28,6 +28,7 @@ namespace qlquantrasua2
         {
             // Đăng ký event CellClick để click vào hàng nào thì hiện ảnh hàng đó
             dgv_hienthi.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_hienthi_CellClick);
+            txt_DonGia.Leave += new System.EventHandler(this.txt_DonGia_Leave);
 
             LoadComboBoxDanhMuc();
             LoadData("");
@@ -99,6 +100,7 @@ namespace qlquantrasua2
                     dgv_hienthi.Columns["mamon"].HeaderText = "Mã Món";
                     dgv_hienthi.Columns["tenmon"].HeaderText = "Tên Món";
                     dgv_hienthi.Columns["dongia"].HeaderText = "Đơn Giá";
+                    dgv_hienthi.Columns["dongia"].DefaultCellStyle.Format = "N0";
                     dgv_hienthi.Columns["tendanhmuc"].HeaderText = "Danh Mục";
                     dgv_hienthi.Columns["hinhanh"].Visible = false; // Ẩn cột tên hình
                     dgv_hienthi.Columns["madanhmuc"].Visible = false;
@@ -138,7 +140,7 @@ namespace qlquantrasua2
             // Click vào Grid là textbox tự nhảy dữ liệu
             lbl_MaMon.DataBindings.Add("Text", bs, "mamon", true, DataSourceUpdateMode.Never);
             txt_TenMon.DataBindings.Add("Text", bs, "tenmon", true, DataSourceUpdateMode.Never);
-            txt_DonGia.DataBindings.Add("Text", bs, "dongia", true, DataSourceUpdateMode.Never);
+            txt_DonGia.DataBindings.Add("Text", bs, "dongia", true, DataSourceUpdateMode.Never, "", "N0");
             cbo_DanhMuc.DataBindings.Add("SelectedValue", bs, "madanhmuc", true, DataSourceUpdateMode.Never);
         }
         // hàm xử lý trạng thái các nút
@@ -249,7 +251,8 @@ namespace qlquantrasua2
             }
 
             decimal dgia;
-            if (!decimal.TryParse(txt_DonGia.Text, out dgia) || dgia <= 0)
+            string rawDonGia = txt_DonGia.Text.Replace(",", "").Replace(".", "");
+            if (!decimal.TryParse(rawDonGia, out dgia) || dgia <= 0)
             {
                 MessageBox.Show("Đơn giá phải là số lớn hơn 0!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -416,6 +419,16 @@ namespace qlquantrasua2
                     ptb_HinhAnh.Image = Image.FromStream(stream);
                 }
                 // Tag chưa cập nhật vì chưa có tên file chính thức (sẽ đặt khi Lưu)
+            }
+        }
+
+        private void txt_DonGia_Leave(object sender, EventArgs e)
+        {
+            decimal value;
+            string raw = txt_DonGia.Text.Replace(",", "").Replace(".", "");
+            if (decimal.TryParse(raw, out value))
+            {
+                txt_DonGia.Text = value.ToString("N0");
             }
         }
     }
