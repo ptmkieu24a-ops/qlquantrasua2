@@ -87,5 +87,10 @@ namespace qlquantrasua2
         {
             OpenChildForm(new frmDanhMuc());
         }
+
+        private void mnuMon_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new frmMon());
+        }
     }
 }

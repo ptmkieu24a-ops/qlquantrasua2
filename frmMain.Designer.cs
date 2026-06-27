@@ -79,13 +79,13 @@ namespace qlquantrasua2
             // mnuDangXuat
             // 
             this.mnuDangXuat.Name = "mnuDangXuat";
-            this.mnuDangXuat.Size = new System.Drawing.Size(224, 30);
+            this.mnuDangXuat.Size = new System.Drawing.Size(185, 30);
             this.mnuDangXuat.Text = "Đăng Xuất";
             // 
             // thoátToolStripMenuItem
             // 
             this.thoátToolStripMenuItem.Name = "thoátToolStripMenuItem";
-            this.thoátToolStripMenuItem.Size = new System.Drawing.Size(224, 30);
+            this.thoátToolStripMenuItem.Size = new System.Drawing.Size(185, 30);
             this.thoátToolStripMenuItem.Text = "Thoát";
             // 
             // mnuDanhMuc
@@ -100,6 +100,7 @@ namespace qlquantrasua2
             this.mnuMon.Name = "mnuMon";
             this.mnuMon.Size = new System.Drawing.Size(64, 29);
             this.mnuMon.Text = "Món";
+            this.mnuMon.Click += new System.EventHandler(this.mnuMon_Click);
             // 
             // mnuBanHang
             // 
@@ -166,7 +167,9 @@ namespace qlquantrasua2
             // pnlNoiDung
             // 
             this.pnlNoiDung.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlNoiDung.Location = new System.Drawing.Point(0, 33);
             this.pnlNoiDung.Name = "pnlNoiDung";
+            this.pnlNoiDung.Size = new System.Drawing.Size(934, 272);
             this.pnlNoiDung.TabIndex = 2;
             // 
             // frmMain
