@@ -92,5 +92,32 @@ namespace qlquantrasua2
         {
             OpenChildForm(new frmMon());
         }
+
+        private void mnuBanHang_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new frmBanHang());
+        }
+
+        private void mnuDangXuat_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Bạn có chắc muốn đăng xuất?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                // Xóa thông tin phiên làm việc
+                UserSession.mataikhoan = 0;
+                UserSession.tennhanvien = "";
+                UserSession.vaitro = "";
+
+                // Đóng frmMain, quay lại frmDangNhap (do ShowDialog)
+                this.Close();
+            }
+        }
+
+        private void mnuThoat_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Bạn có chắc muốn thoát chương trình?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
+        }
     }
 }

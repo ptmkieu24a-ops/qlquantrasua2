@@ -1,4 +1,4 @@
-﻿using MySql.Data.MySqlClient;
+using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -62,11 +62,25 @@ namespace qlquantrasua2
 
                                 MessageBox.Show("Đăng nhập thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                                // Mở form main 
+                                // Mở form main
                                 frmMain frm = new frmMain();
                                 this.Hide();
                                 frm.ShowDialog();
-                                this.Close();
+
+                                // Sau khi frmMain đóng: kiểm tra nguyên nhân
+                                if (UserSession.mataikhoan == 0)
+                                {
+                                    // Đăng xuất → hiện lại form đăng nhập
+                                    txtTenDangNhap.Clear();
+                                    txtMatKhau.Clear();
+                                    txtTenDangNhap.Focus();
+                                    this.Show();
+                                }
+                                else
+                                {
+                                    // Thoát chương trình (Application.Exit)
+                                    this.Close();
+                                }
                             }
                             else
                             {

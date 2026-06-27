@@ -1,4 +1,4 @@
-﻿using MySql.Data.MySqlClient;
+using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -17,6 +17,8 @@ namespace qlquantrasua2
         ketnoiDB dbConnection = new ketnoiDB();
         BindingSource bs = new BindingSource();
         bool isThem = false; // Biến logic cờ trạng thái thêm mới
+        string _duongDanAnhTam = ""; // Đường dẫn file ảnh gốc do user chọn (chưa copy)
+        string _tenFileAnhCu = "";   // Tên file ảnh hiện tại của row đang sửa (để khôi phục khi Hủy)
         public frmMon()
         {
             InitializeComponent();
@@ -24,6 +26,9 @@ namespace qlquantrasua2
 
         private void frmMon_Load(object sender, EventArgs e)
         {
+            // Đăng ký event CellClick để click vào hàng nào thì hiện ảnh hàng đó
+            dgv_hienthi.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_hienthi_CellClick);
+
             LoadComboBoxDanhMuc();
             LoadData("");
             SetupBinding();
@@ -97,6 +102,25 @@ namespace qlquantrasua2
                     dgv_hienthi.Columns["tendanhmuc"].HeaderText = "Danh Mục";
                     dgv_hienthi.Columns["hinhanh"].Visible = false; // Ẩn cột tên hình
                     dgv_hienthi.Columns["madanhmuc"].Visible = false;
+
+                    // Tự động chọn hàng đầu tiên và hiển thị ảnh ngay khi load
+                    if (dgv_hienthi.Rows.Count > 0)
+                    {
+                        dgv_hienthi.CurrentCell = dgv_hienthi.Rows[0].Cells[0];
+                        object cellVal = dgv_hienthi.Rows[0].Cells["hinhanh"].Value;
+                        string tenfile = (cellVal != null && cellVal != DBNull.Value)
+                            ? cellVal.ToString()
+                            : "no-image.png";
+                        if (string.IsNullOrEmpty(tenfile)) tenfile = "no-image.png";
+                        ptb_HinhAnh.Tag = tenfile;
+                        _tenFileAnhCu = tenfile;
+                        HienThiAnh(tenfile);
+                    }
+                    else
+                    {
+                        // Danh sách trống → hiện no-image
+                        HienThiAnh("no-image.png");
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -138,13 +162,36 @@ namespace qlquantrasua2
             lbl_MaMon.Text = "Tự động";
             txt_TenMon.Clear();
             txt_DonGia.Clear();
-            ptb_HinhAnh.Image = null; // Hoặc set ảnh mặc định
-            ptb_HinhAnh.Tag = "no-image.png"; // Lưu tên file vào Tag để tái sử dụng
+            ptb_HinhAnh.Tag = "no-image.png";
+            HienThiAnh("no-image.png"); // Hiển thị ảnh mặc định
+        }
+
+        // Helper: hiển thị ảnh theo tên file trong thư mục Images
+        private void HienThiAnh(string tenFile)
+        {
+            if (string.IsNullOrEmpty(tenFile)) tenFile = "no-image.png";
+
+            string duongDan = Path.Combine(Application.StartupPath, "Images", tenFile);
+            if (File.Exists(duongDan))
+            {
+                // Dùng stream để không lock file trên disk
+                using (var stream = new FileStream(duongDan, FileMode.Open, FileAccess.Read))
+                {
+                    ptb_HinhAnh.Image = Image.FromStream(stream);
+                }
+            }
+            else
+            {
+                // Nếu không tìm thấy cả no-image.png thì để trống
+                ptb_HinhAnh.Image = null;
+            }
         }
 
         private void btn_Them_Click(object sender, EventArgs e)
         {
             isThem = true;
+            _duongDanAnhTam = "";       // Chưa có ảnh tạm nào
+            _tenFileAnhCu = "no-image.png"; // Khi hủy thêm thì trả về no-image
             SetTrangThai(false);
             XoaTrang();
         }
@@ -157,13 +204,40 @@ namespace qlquantrasua2
                 return;
             }
             isThem = false;
+            _duongDanAnhTam = ""; // Chưa chọn ảnh mới
+            // Lưu lại tên file ảnh hiện tại để khôi phục khi Hủy
+            _tenFileAnhCu = ptb_HinhAnh.Tag != null ? ptb_HinhAnh.Tag.ToString() : "no-image.png";
             SetTrangThai(false);
         }
 
         private void btn_Huy_Click(object sender, EventArgs e)
         {
+            // Xóa file ảnh tạm (nếu user đã chọn ảnh mới nhưng chưa lưu)
+            if (!string.IsNullOrEmpty(_duongDanAnhTam) && File.Exists(_duongDanAnhTam))
+            {
+                File.Delete(_duongDanAnhTam);
+            }
+            _duongDanAnhTam = "";
+
             SetTrangThai(true);
             bs.ResetCurrentItem(); // trả lại dữ liệu cũ trên textbox
+
+            // Khôi phục ảnh SAU khi binding đã reset — đọc thẳng từ row đang chọn trong grid
+            if (dgv_hienthi.CurrentRow != null)
+            {
+                object cellVal = dgv_hienthi.CurrentRow.Cells["hinhanh"].Value;
+                string tenfile = (cellVal != null && cellVal != DBNull.Value)
+                    ? cellVal.ToString()
+                    : "no-image.png";
+                if (string.IsNullOrEmpty(tenfile)) tenfile = "no-image.png";
+                ptb_HinhAnh.Tag = tenfile;
+                _tenFileAnhCu = tenfile;
+                HienThiAnh(tenfile);
+            }
+            else
+            {
+                HienThiAnh("no-image.png");
+            }
         }
 
         private void btn_Luu_Click(object sender, EventArgs e)
@@ -187,7 +261,22 @@ namespace qlquantrasua2
                 return;
             }
 
-            string tenfile = ptb_HinhAnh.Tag != null ? ptb_HinhAnh.Tag.ToString() : "no-image.png";
+            // Xác định tên file ảnh sẽ lưu vào DB
+            string tenFileLuu;
+            if (!string.IsNullOrEmpty(_duongDanAnhTam))
+            {
+                // User đã chọn ảnh mới → bây giờ mới thực sự copy vào thư mục Images
+                string ext = Path.GetExtension(_duongDanAnhTam);
+                tenFileLuu = Guid.NewGuid().ToString() + ext;
+                string destPath = Path.Combine(Application.StartupPath, "Images");
+                if (!Directory.Exists(destPath)) Directory.CreateDirectory(destPath);
+                File.Copy(_duongDanAnhTam, Path.Combine(destPath, tenFileLuu), true);
+            }
+            else
+            {
+                // Không chọn ảnh mới → giữ nguyên ảnh cũ
+                tenFileLuu = ptb_HinhAnh.Tag != null ? ptb_HinhAnh.Tag.ToString() : "no-image.png";
+            }
 
             using (MySqlConnection conn = dbConnection.getConnect())
             {
@@ -208,7 +297,7 @@ namespace qlquantrasua2
                     cmd.Parameters.AddWithValue("@tenmon", txt_TenMon.Text);
                     cmd.Parameters.AddWithValue("@dongia", dgia);
                     cmd.Parameters.AddWithValue("@madanhmuc", cbo_DanhMuc.SelectedValue);
-                    cmd.Parameters.AddWithValue("@hinhanh", tenfile);
+                    cmd.Parameters.AddWithValue("@hinhanh", tenFileLuu);
 
                     if (!isThem) cmd.Parameters.AddWithValue("@mamon", lbl_MaMon.Text);
 
@@ -216,6 +305,8 @@ namespace qlquantrasua2
                     if (result > 0)
                     {
                         MessageBox.Show("Lưu dữ liệu thành công!", "Thông báo");
+                        _duongDanAnhTam = ""; // Đã copy thành công, xóa đường dẫn tạm
+                        ptb_HinhAnh.Tag = tenFileLuu;
                         SetTrangThai(true);
                         LoadData(""); // Tải lại lưới
                     }
@@ -296,18 +387,16 @@ namespace qlquantrasua2
             // Hiển thị hình ảnh khi click vào Grid
             if (e.RowIndex >= 0 && dgv_hienthi.CurrentRow != null)
             {
-                string tenfile = dgv_hienthi.CurrentRow.Cells["hinhanh"].Value.ToString();
-                ptb_HinhAnh.Tag = tenfile;
+                object cellVal = dgv_hienthi.CurrentRow.Cells["hinhanh"].Value;
+                string tenfile = (cellVal != null && cellVal != DBNull.Value)
+                    ? cellVal.ToString()
+                    : "no-image.png";
 
-                string duongdan = Path.Combine(Application.StartupPath, "Images", tenfile);
-                if (File.Exists(duongdan))
-                {
-                    ptb_HinhAnh.ImageLocation = duongdan;
-                }
-                else
-                {
-                    ptb_HinhAnh.ImageLocation = null; // Hoặc gán hình mặc định
-                }
+                if (string.IsNullOrEmpty(tenfile)) tenfile = "no-image.png";
+
+                ptb_HinhAnh.Tag = tenfile;
+                _tenFileAnhCu = tenfile; // Lưu lại để khôi phục khi Hủy (mode Sửa)
+                HienThiAnh(tenfile);
             }
         }
 
@@ -318,17 +407,15 @@ namespace qlquantrasua2
 
             if (openFile.ShowDialog() == DialogResult.OK)
             {
-                string ext = Path.GetExtension(openFile.FileName);
-                string newFileName = Guid.NewGuid().ToString() + ext; // Tên file duy nhất
-                string destPath = Path.Combine(Application.StartupPath, "Images");
+                // Chỉ lưu đường dẫn gốc, CHƯA copy vào Images — chờ bấm Lưu mới copy
+                _duongDanAnhTam = openFile.FileName;
 
-                if (!Directory.Exists(destPath)) Directory.CreateDirectory(destPath);
-
-                string finalPath = Path.Combine(destPath, newFileName);
-                File.Copy(openFile.FileName, finalPath, true);
-
-                ptb_HinhAnh.ImageLocation = finalPath;
-                ptb_HinhAnh.Tag = newFileName; // Lưu tên để lúc ấn Lưu sẽ Insert vào DB
+                // Hiển thị preview trực tiếp từ đường dẫn gốc (không dùng ImageLocation để tránh lock file)
+                using (var stream = new FileStream(_duongDanAnhTam, FileMode.Open, FileAccess.Read))
+                {
+                    ptb_HinhAnh.Image = Image.FromStream(stream);
+                }
+                // Tag chưa cập nhật vì chưa có tên file chính thức (sẽ đặt khi Lưu)
             }
         }
     }
