@@ -53,6 +53,8 @@ namespace qlquantrasua2
             this.btn_Luu = new System.Windows.Forms.Button();
             this.btn_Sua = new System.Windows.Forms.Button();
             this.btn_Them = new System.Windows.Forms.Button();
+            this.btn_TimKiem = new System.Windows.Forms.Button();
+            this.btn_XoaTim = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgv_NhanVien)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
@@ -95,6 +97,8 @@ namespace qlquantrasua2
             this.groupBox1.Controls.Add(this.btn_Luu);
             this.groupBox1.Controls.Add(this.btn_Sua);
             this.groupBox1.Controls.Add(this.btn_Them);
+            this.groupBox1.Controls.Add(this.btn_TimKiem);
+            this.groupBox1.Controls.Add(this.btn_XoaTim);
             this.groupBox1.Location = new System.Drawing.Point(31, 19);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(1306, 380);
@@ -306,6 +310,28 @@ namespace qlquantrasua2
             this.btn_Them.UseVisualStyleBackColor = true;
             this.btn_Them.Click += new System.EventHandler(this.btn_Them_Click);
             // 
+            // btn_TimKiem
+            // 
+            this.btn_TimKiem.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.btn_TimKiem.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.btn_TimKiem.Location = new System.Drawing.Point(940, 312);
+            this.btn_TimKiem.Name = "btn_TimKiem";
+            this.btn_TimKiem.Size = new System.Drawing.Size(160, 38);
+            this.btn_TimKiem.TabIndex = 23;
+            this.btn_TimKiem.Text = "Tìm kiếm";
+            this.btn_TimKiem.UseVisualStyleBackColor = false;
+            this.btn_TimKiem.Click += new System.EventHandler(this.btn_TimKiem_Click);
+            // 
+            // btn_XoaTim
+            // 
+            this.btn_XoaTim.Location = new System.Drawing.Point(1115, 312);
+            this.btn_XoaTim.Name = "btn_XoaTim";
+            this.btn_XoaTim.Size = new System.Drawing.Size(160, 38);
+            this.btn_XoaTim.TabIndex = 24;
+            this.btn_XoaTim.Text = "↺ Xóa bộ lọc";
+            this.btn_XoaTim.UseVisualStyleBackColor = true;
+            this.btn_XoaTim.Click += new System.EventHandler(this.btn_XoaTim_Click);
+            // 
             // frmNhanVien
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
@@ -352,6 +378,8 @@ namespace qlquantrasua2
         private System.Windows.Forms.Button btn_Luu;
         private System.Windows.Forms.Button btn_Sua;
         private System.Windows.Forms.Button btn_Them;
+        private System.Windows.Forms.Button btn_TimKiem;
+        private System.Windows.Forms.Button btn_XoaTim;
         // txt_ChucVu vẫn giữ khai báo để tránh lỗi build (control cũ)
         private System.Windows.Forms.TextBox txt_ChucVu;
     }

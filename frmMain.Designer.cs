@@ -130,6 +130,7 @@ namespace qlquantrasua2
             this.mnuThongKe.Name = "mnuThongKe";
             this.mnuThongKe.Size = new System.Drawing.Size(106, 29);
             this.mnuThongKe.Text = "Thống Kê";
+            this.mnuThongKe.Click += new System.EventHandler(this.mnuThongKe_Click);
             // 
             // mnuTaiKhoan
             // 

@@ -131,5 +131,10 @@ namespace qlquantrasua2
         {
             OpenChildForm(new frmNhanVien());
         }
+
+        private void mnuThongKe_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new frmThongKe());
+        }
     }
 }
