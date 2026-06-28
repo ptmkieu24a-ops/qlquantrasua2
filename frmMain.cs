@@ -28,10 +28,11 @@ namespace qlquantrasua2
             lbl_StatusTenNV.Text = "Nhân viên: " + UserSession.tennhanvien;
             lbl_StatusVaiTro.Text = "Vai trò: " + (UserSession.vaitro == "admin" ? "Quản trị viên" : "Nhân viên");
 
-            // Phân quyền: Nếu không phải admin thì ẩn menu Nhân viên với Tài Khoản
+            // Phân quyền: Nếu không phải admin thì ẩn các trang dành cho quản trị viên
             if (UserSession.vaitro != "admin")
             {
                 mnuNhanVien.Visible = false;
+                mnuThongKe.Visible = false;
                 mnuTaiKhoan.Visible = false;
             }
             OpenChildForm(new frmBanHang());
@@ -104,13 +105,8 @@ namespace qlquantrasua2
         {
             if (MessageBox.Show("Bạn có chắc muốn đăng xuất?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                // Xóa thông tin phiên làm việc
-                UserSession.mataikhoan = 0;
-                UserSession.tennhanvien = "";
-                UserSession.vaitro = "";
-
-                // Đóng frmMain, quay lại frmDangNhap (do ShowDialog)
-                this.Close();
+                // Đóng toàn bộ hệ thống hiện tại và khởi động lại luồng mới (mở lại form Đăng nhập)
+                Application.Restart();
             }
         }
 
@@ -132,9 +128,16 @@ namespace qlquantrasua2
             OpenChildForm(new frmNhanVien());
         }
 
+
+
         private void mnuThongKe_Click(object sender, EventArgs e)
         {
             OpenChildForm(new frmThongKe());
+        }
+
+        private void mnuTaiKhoan_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new frmTaiKhoan());
         }
     }
 }

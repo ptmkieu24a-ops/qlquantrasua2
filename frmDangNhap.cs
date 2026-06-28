@@ -68,20 +68,8 @@ namespace qlquantrasua2
                                 this.Hide();
                                 frm.ShowDialog();
 
-                                // Sau khi frmMain đóng: kiểm tra nguyên nhân
-                                if (UserSession.mataikhoan == 0)
-                                {
-                                    // Đăng xuất → hiện lại form đăng nhập
-                                    txtTenDangNhap.Clear();
-                                    txtMatKhau.Clear();
-                                    txtTenDangNhap.Focus();
-                                    this.Show();
-                                }
-                                else
-                                {
-                                    // Thoát chương trình (Application.Exit)
-                                    this.Close();
-                                }
+                                // Sau khi frmMain đóng, đóng luôn form đăng nhập để kết thúc chương trình
+                                this.Close();
                             }
                             else
                             {

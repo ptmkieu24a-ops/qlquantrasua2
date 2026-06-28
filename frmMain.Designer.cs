@@ -137,6 +137,7 @@ namespace qlquantrasua2
             this.mnuTaiKhoan.Name = "mnuTaiKhoan";
             this.mnuTaiKhoan.Size = new System.Drawing.Size(111, 29);
             this.mnuTaiKhoan.Text = "Tài Khoản";
+            this.mnuTaiKhoan.Click += new System.EventHandler(this.mnuTaiKhoan_Click);
             // 
             // toolStrip1
             // 
